@@ -1,5 +1,5 @@
 <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
-    <section class="py-10 bg-gray-50 font-poppins rounded-lg">
+    <section class="py-10 rounded-lg bg-gray-50 font-poppins">
       <div class="px-4 py-4 mx-auto max-w-7xl lg:py-6 md:px-6">
         <div class="flex flex-wrap mb-24 -mx-3">
           <div class="w-full pr-2 lg:w-1/4 lg:block">
@@ -7,30 +7,16 @@
               <h2 class="text-2xl font-bold"> Categories</h2>
               <div class="w-16 pb-2 mb-6 border-b border-rose-600"></div>
               <ul>
-                <li class="mb-4">
-                  <label for="" class="flex items-center ">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">Smartphones</span>
-                  </label>
-                </li>
-                <li class="mb-4">
-                  <label for="" class="flex items-center ">
-                    <input type="checkbox" class="w-4 h-4 mr-2 ">
-                    <span class="text-lg">Laptops</span>
-                  </label>
-                </li>
-                <li class="mb-4">
-                  <label for="" class="flex items-center">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">Smartwatches</span>
-                  </label>
-                </li>
-                <li class="mb-4">
-                  <label for="" class="flex items-center">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">Television</span>
-                  </label>
-                </li>
+                @foreach ($categories as $category)
+                <li class="mb-4" wire:key='{{$category->id}}'>
+                    <label for="{{$category->slug}}" class="flex items-center ">
+                      <input type="checkbox" id="{{$category->slug}}" value="{{$category->id}}" class="w-4 h-4 mr-2">
+                      <span class="text-lg">{{$category->name}}</span>
+                    </label>
+                  </li>
+                @endforeach
+
+
               </ul>
 
             </div>
@@ -38,30 +24,16 @@
               <h2 class="text-2xl font-bold">Brand</h2>
               <div class="w-16 pb-2 mb-6 border-b border-rose-600"></div>
               <ul>
-                <li class="mb-4">
-                  <label for="" class="flex items-center">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">Apple</span>
-                  </label>
-                </li>
-                <li class="mb-4">
-                  <label for="" class="flex items-center">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">Samsung</span>
-                  </label>
-                </li>
-                <li class="mb-4">
-                  <label for="" class="flex items-center">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">Nothing</span>
-                  </label>
-                </li>
-                <li class="mb-4">
-                  <label for="" class="flex items-center">
-                    <input type="checkbox" class="w-4 h-4 mr-2">
-                    <span class="text-lg">One Plus</span>
-                  </label>
-                </li>
+                @foreach ($brands as $brand)
+                <li class="mb-4" wire:key='{{$brand->id}}'>
+                    <label for="{{$brand->slug}}" class="flex items-center">
+                      <input type="checkbox" id="{{$brand->slug}}" value="{{$brand->id}}" class="w-4 h-4 mr-2">
+                      <span class="text-lg">{{$brand->name}}</span>
+                    </label>
+                  </li>
+                @endforeach
+
+
               </ul>
             </div>
             <div class="p-4 mb-5 bg-white border border-gray-200">
@@ -108,202 +80,43 @@
             </div>
             <div class="flex flex-wrap items-center ">
 
-              <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3">
-                <div class="border border-gray-300">
-                  <div class="relative bg-gray-200">
-                    <a href="/products/product_one" class="">
-                      <img src="https://i.postimg.cc/hj6h6Vwv/pexels-artem-beliaikin-2292919.jpg" alt="" class="object-cover w-full h-56 mx-auto ">
-                    </a>
-                  </div>
-                  <div class="p-3 ">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <h3 class="text-xl font-medium">
-                        Product name
-                      </h3>
+                @foreach ($products as $product)
+                <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3" wire:key='{{$product->id}}'>
+                    <div class="border border-gray-300">
+                      <div class="relative bg-gray-200">
+                        <a href="/products/{{$product->slug}}" class="">
+                          <img src="{{url('storage',$product->images[0])}}" alt="{{$product->name}}" class="object-cover w-full h-56 mx-auto ">
+                        </a>
+                      </div>
+                      <div class="p-3 ">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <h3 class="text-xl font-medium">
+                            {{$product->name}}
+                          </h3>
+                        </div>
+                        <p class="text-lg ">
+                          <span class="text-green-600">{{Number::currency($product->price,'LKR')}}</span>
+                        </p>
+                      </div>
+                      <div class="flex justify-center p-4 border-t border-gray-300">
+
+                        <a href="#" class="flex items-center space-x-2 text-gray-500 hover:text-red-500">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
+                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
+                          </svg><span>Add to Cart</span>
+                        </a>
+
+                      </div>
                     </div>
-                    <p class="text-lg ">
-                      <span class="text-green-600">$800.00</span>
-                    </p>
                   </div>
-                  <div class="flex justify-center p-4 border-t border-gray-300">
+                @endforeach
 
-                    <a href="#" class="text-gray-500 flex items-center space-x-2 hover:text-red-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
-                      </svg><span>Add to Cart</span>
-                    </a>
 
-                  </div>
-                </div>
-              </div>
-              <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3">
-                <div class="border border-gray-300">
-                  <div class="relative bg-gray-200">
-                    <a href="#" class="">
-                      <img src="https://i.postimg.cc/hj6h6Vwv/pexels-artem-beliaikin-2292919.jpg" alt="" class="object-cover w-full h-56 mx-auto ">
-                    </a>
-                  </div>
-                  <div class="p-3 ">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <h3 class="text-xl font-medium">
-                        Product name
-                      </h3>
-                    </div>
-                    <p class="text-lg ">
-                      <span class="text-green-600">$800.00</span>
-                    </p>
-                  </div>
-                  <div class="flex justify-center p-4 border-t border-gray-300">
-
-                    <a href="#" class="text-gray-500 flex items-center space-x-2 hover:text-red-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
-                      </svg><span>Add to Cart</span>
-                    </a>
-
-                  </div>
-                </div>
-              </div>
-              <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3">
-                <div class="border border-gray-300">
-                  <div class="relative bg-gray-200">
-                    <a href="#" class="">
-                      <img src="https://i.postimg.cc/hj6h6Vwv/pexels-artem-beliaikin-2292919.jpg" alt="" class="object-cover w-full h-56 mx-auto ">
-                    </a>
-                  </div>
-                  <div class="p-3 ">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <h3 class="text-xl font-medium">
-                        Product name
-                      </h3>
-                    </div>
-                    <p class="text-lg ">
-                      <span class="text-green-600">$800.00</span>
-                    </p>
-                  </div>
-                  <div class="flex justify-center p-4 border-t border-gray-300">
-
-                    <a href="#" class="text-gray-500 flex items-center space-x-2 hover:text-red-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
-                      </svg><span>Add to Cart</span>
-                    </a>
-
-                  </div>
-                </div>
-              </div>
-              <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3">
-                <div class="border border-gray-300">
-                  <div class="relative bg-gray-200">
-                    <a href="#" class="">
-                      <img src="https://i.postimg.cc/hj6h6Vwv/pexels-artem-beliaikin-2292919.jpg" alt="" class="object-cover w-full h-56 mx-auto ">
-                    </a>
-                  </div>
-                  <div class="p-3 ">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <h3 class="text-xl font-medium">
-                        Product name
-                      </h3>
-                    </div>
-                    <p class="text-lg ">
-                      <span class="text-green-600">$800.00</span>
-                    </p>
-                  </div>
-                  <div class="flex justify-center p-4 border-t border-gray-300">
-
-                    <a href="#" class="text-gray-500 flex items-center space-x-2 hover:text-red-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
-                      </svg><span>Add to Cart</span>
-                    </a>
-
-                  </div>
-                </div>
-              </div>
-              <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3">
-                <div class="border border-gray-300">
-                  <div class="relative bg-gray-200">
-                    <a href="#" class="">
-                      <img src="https://i.postimg.cc/hj6h6Vwv/pexels-artem-beliaikin-2292919.jpg" alt="" class="object-cover w-full h-56 mx-auto ">
-                    </a>
-                  </div>
-                  <div class="p-3 ">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <h3 class="text-xl font-medium">
-                        Product name
-                      </h3>
-                    </div>
-                    <p class="text-lg ">
-                      <span class="text-green-600">$800.00</span>
-                    </p>
-                  </div>
-                  <div class="flex justify-center p-4 border-t border-gray-300">
-
-                    <a href="#" class="text-gray-500 flex items-center space-x-2 hover:text-red-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
-                      </svg><span>Add to Cart</span>
-                    </a>
-
-                  </div>
-                </div>
-              </div>
-              <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3">
-                <div class="border border-gray-300">
-                  <div class="relative bg-gray-200">
-                    <a href="#" class="">
-                      <img src="https://i.postimg.cc/hj6h6Vwv/pexels-artem-beliaikin-2292919.jpg" alt="" class="object-cover w-full h-56 mx-auto ">
-                    </a>
-                  </div>
-                  <div class="p-3 ">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <h3 class="text-xl font-medium">
-                        Product name
-                      </h3>
-                    </div>
-                    <p class="text-lg ">
-                      <span class="text-green-600">$800.00</span>
-                    </p>
-                  </div>
-                  <div class="flex justify-center p-4 border-t border-gray-300">
-
-                    <a href="#" class="text-gray-500 flex items-center space-x-2 hover:text-red-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
-                      </svg><span>Add to Cart</span>
-                    </a>
-
-                  </div>
-                </div>
-              </div>
 
             </div>
             <!-- pagination start -->
             <div class="flex justify-end mt-6">
-              <nav aria-label="page-navigation">
-                <ul class="flex list-style-none">
-                  <li class="page-item disabled ">
-                    <a href="#" class="relative block pointer-events-none px-3 py-1.5 mr-3 text-base text-gray-700 transition-all duration-300  rounded-md hover:text-gray-100 hover:bg-blue-600">Previous
-                    </a>
-                  </li>
-                  <li class="page-item ">
-                    <a href="#" class="relative block px-3 py-1.5 mr-3 text-base hover:text-blue-700 transition-all duration-300 hover:bg-blue-200 rounded-md text-gray-100 bg-blue-400">1
-                    </a>
-                  </li>
-                  <li class="page-item ">
-                    <a href="#" class="relative block px-3 py-1.5 text-base text-gray-700 transition-all duration-300 hover:bg-blue-100 rounded-md mr-3  ">2
-                    </a>
-                  </li>
-                  <li class="page-item ">
-                    <a href="#" class="relative block px-3 py-1.5 text-base text-gray-700 transition-all duration-300 hover:bg-blue-100 rounded-md mr-3 ">3
-                    </a>
-                  </li>
-                  <li class="page-item ">
-                    <a href="#" class="relative block px-3 py-1.5 text-base text-gray-700 transition-all duration-300 hover:bg-blue-100 rounded-md ">Next
-                    </a>
-                  </li>
-                </ul>
-              </nav>
+             {{$products->links()}}
             </div>
             <!-- pagination end -->
           </div>

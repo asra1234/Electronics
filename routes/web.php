@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
  Route::get('/categories',CategoriesPage::class);
  Route::get('/products',ProductsPage::class);
  Route::get('/cart',CartPage::class);
- Route::get('/products/{product}',ProductDetailPage::class);
+ Route::get('/products/{slug}',ProductDetailPage::class);
  Route::get('/checkout',CheckoutPage::class);
  Route::get('/my-orders',MyOrdersPage::class);
  Route::get('/my-orders/{order}',MyOrdersDetailpage::class);
