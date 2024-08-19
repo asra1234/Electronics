@@ -36,7 +36,7 @@ class BrandResource extends Resource
                         ->schema([
                             TextInput::make('name')->required()->maxLength(255)->live(onBlur:true)->afterStateUpdated(fn(string $operation, $state,Set $set)=>$operation==='create'?$set('slug',Str::slug($state)):null),
                             TextInput::make('slug')->required()->disabled()->maxLength(255)->dehydrated()->unique(Brand::class, 'slug',ignoreRecord:true),
-                        
+
                         ]),
                     FileUpload::make('image')->Image()->directory('Brands'),
                     Toggle::make('is_active')->required()->default(true)
@@ -50,9 +50,10 @@ class BrandResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
+                Tables\Columns\ImageColumn::make('image'),
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('image'),
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')

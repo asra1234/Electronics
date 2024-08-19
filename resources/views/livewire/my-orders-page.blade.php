@@ -4,7 +4,7 @@
       <div class="-m-1.5 overflow-x-auto">
         <div class="p-1.5 min-w-full inline-block align-middle">
           <div class="overflow-hidden">
-            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <table class="min-w-full divide-y divide-gray-200">
               <thead>
                 <tr>
                   <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Order</th>
@@ -16,34 +16,34 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="odd:bg-white even:bg-gray-100 dark:odd:bg-slate-900 dark:even:bg-slate-800">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800 dark:text-gray-200">20</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">18-02-2024</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"><span class="bg-orange-500 py-1 px-3 rounded text-white shadow">Pending</span></td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"><span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span></td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">12,000.00</td>
+                <tr class="odd:bg-white even:bg-gray-100">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">20</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">18-02-2024</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"><span class="bg-orange-500 py-1 px-3 rounded text-white shadow">Pending</span></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"><span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">12,000.00</td>
                   <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                     <a href="#" class="bg-slate-600 text-white py-2 px-4 rounded-md hover:bg-slate-500">View Details</a>
                   </td>
                 </tr>
 
-                <tr class="odd:bg-white even:bg-gray-100 dark:odd:bg-slate-900 dark:even:bg-slate-800">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800 dark:text-gray-200">20</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">18-02-2024</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"><span class="bg-orange-500 py-1 px-3 rounded text-white shadow">Pending</span></td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"><span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span></td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">12,000.00</td>
+                <tr class="odd:bg-white even:bg-gray-100">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">20</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">18-02-2024</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"><span class="bg-orange-500 py-1 px-3 rounded text-white shadow">Pending</span></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"><span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">12,000.00</td>
                   <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                     <a href="#" class="bg-slate-600 text-white py-2 px-4 rounded-md hover:bg-slate-500">View Details</a>
                   </td>
                 </tr>
 
-                <tr class="odd:bg-white even:bg-gray-100 dark:odd:bg-slate-900 dark:even:bg-slate-800">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800 dark:text-gray-200">20</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">18-02-2024</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"><span class="bg-orange-500 py-1 px-3 rounded text-white shadow">Pending</span></td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"><span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span></td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">12,000.00</td>
+                <tr class="odd:bg-white even:bg-gray-100">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">20</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">18-02-2024</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"><span class="bg-orange-500 py-1 px-3 rounded text-white shadow">Pending</span></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"><span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">12,000.00</td>
                   <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                     <a href="#" class="bg-slate-600 text-white py-2 px-4 rounded-md hover:bg-slate-500">View Details</a>
                   </td>

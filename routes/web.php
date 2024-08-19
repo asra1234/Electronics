@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\CancelPage;
 use App\Livewire\CartPage;
 use App\Livewire\CategoriesPage;
 use App\Livewire\CheckoutPage;
@@ -8,6 +9,7 @@ use App\Livewire\MyOrdersDetailpage;
 use App\Livewire\MyOrdersPage;
 use App\Livewire\ProductDetailPage;
 use App\Livewire\ProductsPage;
+use App\Livewire\SuccessPage;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -32,3 +34,15 @@ use Illuminate\Support\Facades\Route;
  Route::get('/checkout',CheckoutPage::class);
  Route::get('/my-orders',MyOrdersPage::class);
  Route::get('/my-orders/{order}',MyOrdersDetailpage::class);
+ Route::get('/success',SuccessPage::class);
+ Route::get('/cancel',CancelPage::class);
+
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+});
