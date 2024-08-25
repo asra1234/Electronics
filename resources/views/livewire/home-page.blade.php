@@ -167,7 +167,7 @@
 
         @foreach ($brands as $brand)
         <div class="bg-white rounded-lg shadow-md" wire:key="{{$brand->id}}">
-            <a href="" class="">
+            <a href="/products?selected_brand[0]={{ $brand->id }}" class="">
               <img src="{{url('storage',$brand->image)}}" alt="{{$brand->name}}" class="object-cover w-full h-64 rounded-t-lg">
             </a>
             <div class="p-5 text-center">
@@ -212,7 +212,7 @@
       <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6">
 
         @foreach ($categories as $category)
-        <a class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md" href="#" wire:key="{{$category->id}}">
+        <a class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md" href="/products?selected_categories[0]={{$category->id}}" wire:key="{{$category->id}}">
             <div class="p-4 md:p-5">
               <div class="flex items-center justify-between">
                 <div class="flex items-center">

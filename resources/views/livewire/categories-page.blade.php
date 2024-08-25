@@ -1,17 +1,17 @@
 <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
     <div class="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-      <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
+      <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 sm:gap-6">
 
         @foreach ($categories as $category)
 
         @endforeach
-        <a class="group flex flex-col bg-white border shadow-sm rounded-xl hover:shadow-md transition" href="#" wire:key="{{$category->id}}">
+        <a class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md" href="/products?selected_categories[0]={{$category->id}}" wire:key="{{$category->id}}">
           <div class="p-4 md:p-5">
-            <div class="flex justify-between items-center">
+            <div class="flex items-center justify-between">
               <div class="flex items-center">
                 <img class="h-[5rem] w-[5rem]" src="{{url('storage',$category->image)}}" alt="{{$category->name}}">
                 <div class="ms-3">
-                  <h3 class="group-hover:text-blue-600 text-2xl font-semibold text-gray-800">
+                  <h3 class="text-2xl font-semibold text-gray-800 group-hover:text-blue-600">
                     {{$category->name}}
                   </h3>
                 </div>

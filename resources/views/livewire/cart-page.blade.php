@@ -15,24 +15,35 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="py-4">
-                    <div class="flex items-center">
-                      <img class="w-16 h-16 mr-4" src="https://via.placeholder.com/150" alt="Product image">
-                      <span class="font-semibold">Product name</span>
-                    </div>
-                  </td>
-                  <td class="py-4">$19.99</td>
-                  <td class="py-4">
-                    <div class="flex items-center">
-                      <button class="px-4 py-2 mr-2 border rounded-md">-</button>
-                      <span class="w-8 text-center">1</span>
-                      <button class="px-4 py-2 ml-2 border rounded-md">+</button>
-                    </div>
-                  </td>
-                  <td class="py-4">$19.99</td>
-                  <td><button class="px-3 py-1 border-2 rounded-lg bg-slate-300 border-slate-400 hover:bg-red-500 hover:text-white hover:border-red-700">Remove</button></td>
-                </tr>
+                @forelse ($cart_items as $item )
+                <tr wire:key='{{$item['product_id']}}'>
+                    <td class="py-4">
+                      <div class="flex items-center">
+                        <img class="w-16 h-16 mr-4" src="{{url('storage',$item['image'])}}" alt="{{$item[
+                        name]}}">
+                        <span class="font-semibold">{{$item['name']}}</span>
+                      </div>
+                    </td>
+                    <td class="py-4">{{Number::currency($item['unit_amount'],'LKR')}}</td>
+                    <td class="py-4">
+                      <div class="flex items-center">
+                        <button wire:click='decreaseQty({{$item['product_id']}})' class="px-4 py-2 mr-2 border rounded-md">-</button>
+                        <span class="w-8 text-center">{{$item['quantity']}}</span>
+                        <button wire:click='increaseQty({{$item['product_id']}})' class="px-4 py-2 ml-2 border rounded-md">+</button>
+                      </div>
+                    </td>
+                    <td class="py-4">{{Number::currency($item['total_amount'],'LKR')}}</td>
+                    <td><button wire:click='removeItem({{$item['product_id']}})'class="px-3 py-1 border-2 rounded-lg bg-slate-300 border-slate-400 hover:bg-red-500 hover:text-white hover:border-red-700">Remove</button></td>
+                  </tr>
+
+                @empty
+                  <tr>
+                    <td colspan="5" class="text-4xl font-semibold text-center-py-4 text-slate-500">
+                        No items Available in the cart
+                    </td>
+                  </tr>
+                @endforelse
+
                 <!-- More product rows -->
               </tbody>
             </table>
@@ -43,22 +54,25 @@
             <h2 class="mb-4 text-lg font-semibold">Summary</h2>
             <div class="flex justify-between mb-2">
               <span>Subtotal</span>
-              <span>$19.99</span>
+              <span>{{Number::currency($grand_total,'LKR')}}</span>
             </div>
             <div class="flex justify-between mb-2">
               <span>Taxes</span>
-              <span>$1.99</span>
+              <span>{{Number::currency(0,'LKR')}}</span>
             </div>
             <div class="flex justify-between mb-2">
               <span>Shipping</span>
-              <span>$0.00</span>
+              <span>{{Number::currency(0,'LKR')}}</span>
             </div>
             <hr class="my-2">
             <div class="flex justify-between mb-2">
               <span class="font-semibold">Total</span>
-              <span class="font-semibold">$21.98</span>
+              <span class="font-semibold">{{Number::currency($grand_total,'LKR')}}</span>
             </div>
+            @if ($cart_items)
             <button class="w-full px-4 py-2 mt-4 text-white bg-blue-500 rounded-lg">Checkout</button>
+
+            @endif
           </div>
         </div>
       </div>

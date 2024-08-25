@@ -7,70 +7,93 @@
 			<!-- Card -->
 			<div class="p-4 bg-white shadow rounded-xl sm:p-7">
 				<!-- Shipping Address -->
-				<div class="mb-6">
-					<h2 class="mb-2 text-xl font-bold text-gray-700 underline">
-						Shipping Address
-					</h2>
-					<div class="grid grid-cols-2 gap-4">
-						<div>
-							<label class="block mb-1 text-gray-700" for="first_name">
-								First Name
-							</label>
-							<input class="w-full px-3 py-2 border rounded-lg" id="first_name" type="text">
-							</input>
-						</div>
-						<div>
-							<label class="block mb-1 text-gray-700" for="last_name">
-								Last Name
-							</label>
-							<input class="w-full px-3 py-2 border rounded-lg" id="last_name" type="text">
-							</input>
-						</div>
-					</div>
-					<div class="mt-4">
-						<label class="block mb-1 text-gray-700" for="phone">
-							Phone
-						</label>
-						<input class="w-full px-3 py-2 border rounded-lg" id="phone" type="text">
-						</input>
-					</div>
-					<div class="mt-4">
-						<label class="block mb-1 text-gray-700" for="address">
-							Address
-						</label>
-						<input class="w-full px-3 py-2 border rounded-lg" id="address" type="text">
-						</input>
-					</div>
-					<div class="mt-4">
-						<label class="block mb-1 text-gray-700" for="city">
-							City
-						</label>
-						<input class="w-full px-3 py-2 border rounded-lg" id="city" type="text">
-						</input>
-					</div>
-					<div class="grid grid-cols-2 gap-4 mt-4">
-						<div>
-							<label class="block mb-1 text-gray-700" for="state">
-								State
-							</label>
-							<input class="w-full px-3 py-2 border rounded-lg" id="state" type="text">
-							</input>
-						</div>
-						<div>
-							<label class="block mb-1 text-gray-700" for="zip">
-								ZIP Code
-							</label>
-							<input class="w-full px-3 py-2 border rounded-lg" id="zip" type="text">
-							</input>
-						</div>
-					</div>
-				</div>
+				<form wire:submit.prevent='placeOrder'>
+                    <div class="mb-6">
+                        <h2 class="mb-2 text-xl font-bold text-gray-700 underline">
+                            Shipping Address
+                        </h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block mb-1 text-gray-700" for="first_name">
+                                    First Name
+                                </label>
+                                <input wire:model='first_name' class="w-full px-3 py-2 border rounded-lg @error('first_name') border-red-500 @enderror" id="first_name" type="text">
+                                </input>
+                                @error('first_name')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <label class="block mb-1 text-gray-700" for="last_name">
+                                    Last Name
+                                </label>
+                                <input wire:model='last_name' class="w-full px-3 py-2 border rounded-lg @error('last_name') border-red-500 @enderror" id="last_name" type="text">
+                                </input>
+                                @error('last_name')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block mb-1 text-gray-700" for="phone">
+                                Phone
+                            </label>
+                            <input wire:model='phone' class="w-full px-3 py-2 border rounded-lg @error('phone') border-red-500 @enderror" id="phone" type="text">
+                            </input>
+                            @error('phone')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                        </div>
+                        <div class="mt-4">
+                            <label  class="block mb-1 text-gray-700" for="address">
+                                Address
+                            </label>
+                            <input wire:model='street_address' class="w-full px-3 py-2 border rounded-lg @error('street_address') border-red-500 @enderror" id="address" type="text">
+                            </input>
+                            @error('street_address')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                        </div>
+                        <div class="mt-4">
+                            <label class="block mb-1 text-gray-700" for="city">
+                                City
+                            </label>
+                            <input wire:model='city' class="w-full px-3 py-2 border rounded-lg @error('city') border-red-500 @enderror" id="city" type="text">
+                            </input>
+                            @error('city')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <label class="block mb-1 text-gray-700" for="state">
+                                    State
+                                </label>
+                                <input wire:model='state' class="w-full px-3 py-2 border rounded-lg @error('state') border-red-500 @enderror" id="state" type="text">
+                                </input>
+                                @error('state')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <label class="block mb-1 text-gray-700" for="zip">
+                                    ZIP Code
+                                </label>
+                                <input wire:model='zip_code' class="w-full px-3 py-2 border rounded-lg @error('zip_code') border-red-500 @enderror" id="zip" type="text">
+                                </input>
+                                @error('zip_code')
+                                    <div class="text-red-500 text-5m">{{$message}}</div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                </form>
 				<div class="mb-4 text-lg font-semibold">
 					Select Payment Method
 				</div>
 				<ul class="grid w-full gap-6 md:grid-cols-2">
 					<li>
-						<input class="hidden peer" id="hosting-small" name="hosting" required="" type="radio" value="hosting-small" />
+						<input wire:model='payment_method' class="hidden peer" id="hosting-small"  required="" type="radio" value="cod" />
 						<label class="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100" for="hosting-small">
 							<div class="block">
 								<div class="w-full text-lg font-semibold">
@@ -84,7 +107,7 @@
 						</label>
 					</li>
 					<li>
-						<input class="hidden peer" id="hosting-big" name="hosting" type="radio" value="hosting-big">
+						<input wire:model='payment_method' class="hidden peer" id="hosting-big" type="radio" value="stripe">
 						<label class="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100" for="hosting-big">
 							<div class="block">
 								<div class="w-full text-lg font-semibold">
@@ -99,6 +122,9 @@
 						</input>
 					</li>
 				</ul>
+                @error('payment_method')
+                <div class="text-red-500 text-5m">{{$message}}</div>
+                @enderror
 			</div>
 			<!-- End Card -->
 		</div>
@@ -112,7 +138,7 @@
 						Subtotal
 					</span>
 					<span>
-						45,000.00
+						{{Number::currency($grand_total,'LKR')}}
 					</span>
 				</div>
 				<div class="flex justify-between mb-2 font-bold">
@@ -120,7 +146,7 @@
 						Taxes
 					</span>
 					<span>
-						0.00
+						{{Number::currency(0,'LKR')}}
 					</span>
 				</div>
 				<div class="flex justify-between mb-2 font-bold">
@@ -128,7 +154,7 @@
 						Shipping Cost
 					</span>
 					<span>
-						0.00
+						{{Number::currency(0,'LKR')}}
 					</span>
 				</div>
 				<hr class="h-1 my-4 rounded bg-slate-400">
@@ -137,12 +163,12 @@
 						Grand Total
 					</span>
 					<span>
-						45,000.00
+						{{Number::currency($grand_total,'LKR')}}
 					</span>
 				</div>
 				</hr>
 			</div>
-			<button class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">
+			<button type="submit" class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">
 				Place Order
 			</button>
 			<div class="p-4 mt-4 bg-white shadow rounded-xl sm:p-7">
@@ -150,63 +176,28 @@
 					BASKET SUMMARY
 				</div>
 				<ul class="divide-y divide-gray-200" role="list">
-					<li class="py-3 sm:py-4">
+					@foreach ($cart_items as $ci)
+                    <li class="py-3 sm:py-4" wire:key='{{$ci['product_id']}}'>
 						<div class="flex items-center">
 							<div class="flex-shrink-0">
-								<img alt="Neil image" class="w-12 h-12 rounded-full" src="https://iplanet.one/cdn/shop/files/iPhone_15_Pro_Max_Blue_Titanium_PDP_Image_Position-1__en-IN_1445x.jpg?v=1695435917">
+								<img alt="{{$ci['name']}}" class="w-12 h-12 rounded-full" src="{{url('storage',$ci['image'])}}">
 								</img>
 							</div>
 							<div class="flex-1 min-w-0 ms-4">
 								<p class="text-sm font-medium text-gray-900 truncate">
-									Apple iPhone 15 Pro Max
+									{{$ci['name']}}
 								</p>
 								<p class="text-sm text-gray-500 truncate">
-									Quantity: 1
+									Quantity: {{$ci['quantity']}}
 								</p>
 							</div>
 							<div class="inline-flex items-center text-base font-semibold text-gray-900">
-								$320
+								{{Number::currency($ci['total_amount'],'LKR')}}
 							</div>
 						</div>
 					</li>
-					<li class="py-3 sm:py-4">
-						<div class="flex items-center">
-							<div class="flex-shrink-0">
-								<img alt="Neil image" class="w-12 h-12 rounded-full" src="https://iplanet.one/cdn/shop/files/iPhone_15_Pro_Max_Blue_Titanium_PDP_Image_Position-1__en-IN_1445x.jpg?v=1695435917">
-								</img>
-							</div>
-							<div class="flex-1 min-w-0 ms-4">
-								<p class="text-sm font-medium text-gray-900 truncate">
-									Apple iPhone 15 Pro Max
-								</p>
-								<p class="text-sm text-gray-500 truncate">
-									Quantity: 1
-								</p>
-							</div>
-							<div class="inline-flex items-center text-base font-semibold text-gray-900">
-								$320
-							</div>
-						</div>
-					</li>
-					<li class="py-3 sm:py-4">
-						<div class="flex items-center">
-							<div class="flex-shrink-0">
-								<img alt="Neil image" class="w-12 h-12 rounded-full" src="https://iplanet.one/cdn/shop/files/iPhone_15_Pro_Max_Blue_Titanium_PDP_Image_Position-1__en-IN_1445x.jpg?v=1695435917">
-								</img>
-							</div>
-							<div class="flex-1 min-w-0 ms-4">
-								<p class="text-sm font-medium text-gray-900 truncate">
-									Apple iPhone 15 Pro Max
-								</p>
-								<p class="text-sm text-gray-500 truncate">
-									Quantity: 1
-								</p>
-							</div>
-							<div class="inline-flex items-center text-base font-semibold text-gray-900">
-								$320
-							</div>
-						</div>
-					</li>
+                    @endforeach
+
 				</ul>
 			</div>
 		</div>
