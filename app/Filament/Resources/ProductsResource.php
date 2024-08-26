@@ -5,6 +5,8 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ProductsResource\Pages;
 use App\Filament\Resources\ProductsResource\RelationManagers;
 use App\Models\Product;
+use App\Models\catergory;
+use App\Models\Brand;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -54,8 +56,12 @@ class ProductsResource extends Resource
                         MarkdownEditor::make('description')->columnSpanFull()->fileAttachmentsDirectory('products')
 
                     ])->columns(2),
-                    Section::make('Image')->schema([
-                        FileUpload::make('Images')->multiple()->directory('products')->maxFiles(5)->reorderable()
+                    Section::make('Images')->schema([
+                        FileUpload::make('image')
+                        ->multiple()
+                        ->directory('products')
+                        ->maxFiles(5)
+                        ->reorderable()
                     ])
                 ])->columnSpan(2),
                 Group::make()->schema([
@@ -63,8 +69,8 @@ class ProductsResource extends Resource
                         TextInput::make('price')->numeric()->required()->prefix('LKR'),
                     ]),
                     Section::make('Associations')->schema([
-                        Select::make('category_id')->required()->searchable()->preload()->relationship('categories','name'),
-                        Select::make('brand_id')->required()->searchable()->preload()->relationship('brands','name'),
+                        Select::make('category_id')->required()->searchable()->preload()->relationship('category','name'),
+                        Select::make('brand_id')->required()->searchable()->preload()->relationship('brand','name'),
 
                     ]),
                     Section::make('Status')->schema([
@@ -87,7 +93,7 @@ class ProductsResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')->searchable(),
-                TextColumn::make('catergory.name')->sortable(),
+                TextColumn::make('category.name')->sortable(),
                 TextColumn::make('brand.name')->sortable(),
                 TextColumn::make('price')->money('LKR')->sortable(),
                 IconColumn::make('is_featured')->boolean(),
@@ -98,8 +104,8 @@ class ProductsResource extends Resource
                 TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault:true)
             ])
             ->filters([
-                SelectFilter::make('category')->relationship('categories','name'),
-                SelectFilter::make('Brand')->relationship('brands','name')
+                SelectFilter::make('category')->relationship('category','name'),
+                SelectFilter::make('Brand')->relationship('brand','name')
             ])
             ->actions([
                 Tables\Actions\ActionGroup::make([

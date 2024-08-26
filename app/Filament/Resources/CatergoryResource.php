@@ -36,7 +36,7 @@ class CatergoryResource extends Resource
                         ->schema([
                             TextInput::make('name')->required()->maxLength(255)->live(onBlur:true)->afterStateUpdated(fn(string $operation, $state,Set $set)=>$operation==='create'?$set('slug',Str::slug($state)):null),
                             TextInput::make('slug')->required()->disabled()->maxLength(255)->dehydrated()->unique(Catergory::class, 'slug',ignoreRecord:true),
-                        
+
                         ]),
                     FileUpload::make('image')->Image()->directory('catergories'),
                     Toggle::make('is_active')->required()->default(true)
@@ -83,7 +83,7 @@ class CatergoryResource extends Resource
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\DeleteAction::make(),
                 ])
-                
+
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

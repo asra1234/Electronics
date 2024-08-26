@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -22,17 +24,18 @@ class Product extends Model
         'on_sale'
     ];
     protected $casts = [
-        'images'=>'array',
+        'image'=>'array',
     ];
-    public function categories()
+    public function category(): BelongsTo
     {
-        return $this->hasMany(catergory::class);
+        return $this->belongsTo(catergory::class);
     }
-    public function brands()
+
+    public function brand(): BelongsTo
     {
-        return $this->hasMany(brand::class);
+        return $this->belongsTo(Brand::class);
     }
-    public function order_items()
+    public function order_items(): HasMany
     {
         return $this->hasMany(orderItem::class);
     }

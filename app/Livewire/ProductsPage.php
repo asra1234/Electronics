@@ -2,7 +2,8 @@
 
 namespace App\Livewire;
 
-use App\Helpers\CartManagement;
+
+use App\Http\Controllers\CartController;
 use App\Livewire\Reusable\Navbar;
 use App\Models\Brand;
 use App\Models\catergory;
@@ -29,7 +30,7 @@ class ProductsPage extends Component
     #[Url()]
     public $sort='latest';
      public function addToCart($product_id){
-        $total_count=CartManagement::addItemToCart($product_id);
+        $total_count=CartController::addItemToCart($product_id);
 
         $this->dispatch('update-cart-count',total_count:$total_count)->to(Navbar::class);
      }
@@ -58,9 +59,9 @@ class ProductsPage extends Component
         if ($this->sort=='price') {
             $productQuery->orderBy('price');
         }
-
+        // dd($productQuery->toSql(), $productQuery->getBindings());
         return view('livewire.products-page',[
-            'products'=> $productQuery->paginate(6),
+            'products'=> $productQuery->paginate(9),
             'brands'=> Brand::where('is_active',1)->get(['id','name','slug']),
             'categories'=> catergory::where('is_active',1)->get(['id','name','slug']),
         ]);

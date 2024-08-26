@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Helpers\CartManagement;
+use App\Http\Controllers\CartController;
 use App\Models\Order;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -22,7 +22,7 @@ class CheckoutPage extends Component
     public $payment_method;
 
     public function mount(){
-        $cart_items=CartManagement::getCartItemsFromCookie();
+        $cart_items=CartController::getCartItemsFromCookie();
         if (count($cart_items)==0) {
             return redirect('/products');
         }
@@ -40,7 +40,7 @@ class CheckoutPage extends Component
 
         ]);
 
-        $cart_items=CartManagement::getCartItemsFromCookie();
+        $cart_items=CartController::getCartItemsFromCookie();
         $line_items=[];
         foreach ($cart_items as $item) {
             $line_items[]=[
@@ -56,7 +56,7 @@ class CheckoutPage extends Component
         }
         $order=new Order();
         $order->user_id=auth()->user()->id;
-        $order->grand_total=CartManagement::calculateGrandtotal($cart_items);
+        $order->grand_total=CartController::calculateGrandtotal($cart_items);
         $order->payment_method=$this->payment_method;
         $order->payment_status='pending';
         $order->status='new';
@@ -82,7 +82,7 @@ class CheckoutPage extends Component
         }
         $order->save();
         $order->items()->createMany($cart_items);
-        CartManagement::clearCartItems();
+        CartController::clearCartItems();
         return redirect($redirect_url);
 
         }
@@ -90,8 +90,8 @@ class CheckoutPage extends Component
 
     public function render()
     {
-        $cart_items=CartManagement::getCartItemsFromCookie();
-        $grand_total=CartManagement::calculateGrandtotal($cart_items);
+        $cart_items=CartController::getCartItemsFromCookie();
+        $grand_total=CartController::calculateGrandtotal($cart_items);
         return view('livewire.checkout-page',[
             'cart_items'=> $cart_items,
             'grand_total'=> $grand_total

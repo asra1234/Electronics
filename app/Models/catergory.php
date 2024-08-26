@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class catergory extends Model
 {
     use HasFactory;
+    protected $table = 'categories';
     protected $fillable = [
         'name',
         'slug',
@@ -15,8 +17,8 @@ class catergory extends Model
         'is_active'
     ];
 
-    public function products()
+    public function products(): HasMany
     {
-        return $this->hasMany(product::class);
+        return $this->hasMany(Product::class);
     }
 }

@@ -20,7 +20,7 @@
                     <td class="py-4">
                       <div class="flex items-center">
                         <img class="w-16 h-16 mr-4" src="{{url('storage',$item['image'])}}" alt="{{$item[
-                        name]}}">
+                        'name']}}">
                         <span class="font-semibold">{{$item['name']}}</span>
                       </div>
                     </td>
@@ -70,7 +70,8 @@
               <span class="font-semibold">{{Number::currency($grand_total,'LKR')}}</span>
             </div>
             @if ($cart_items)
-            <button class="w-full px-4 py-2 mt-4 text-white bg-blue-500 rounded-lg">Checkout</button>
+            <a href="/checkout" class="block w-full px-4 py-2 mt-4 text-center text-white bg-blue-500 rounded-lg">Checkout</a>
+
 
             @endif
           </div>
