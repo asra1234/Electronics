@@ -36,7 +36,8 @@ if ($existing_item!==null) {
     }
 }
 self::addCartItemsToCookie($cart_items);
-return count($cart_items);
+ return count($cart_items);
+
 }
 
 static public function addItemToCartWithQty($product_id,$qty=1){

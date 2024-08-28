@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Reusable;
 
-use App\Helpers\CartManagement;
+use App\Http\Controllers\CartController;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -10,10 +10,10 @@ class Navbar extends Component
 {
     public int $total_count= 0;
     public function mount() {
-        $this->total_count =count(CartManagement::getCartItemsFromCookie());
+        $this->total_count =count(CartController::getCartItemsFromCookie());
     }
     #[On('update-cart-count')]
-    public function updateCartCoount($total_count){
+    public function updateCartCount($total_count){
         $this->total_count = $total_count;
     }
     public function render()
