@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Http\Controllers\CartController;
 use App\Mail\Orderplaced;
 use App\Models\Order;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -27,6 +28,12 @@ class CheckoutPage extends Component
         $cart_items=CartController::getCartItemsFromCookie();
         if (count($cart_items)==0) {
             return redirect('/products');
+        }
+        if (!Auth::check()) {
+            // User is logged in, redirect to the checkout page
+            return redirect()->route('login');
+             // Assuming you have a checkout Blade view
+
         }
     }
     public function placeOrder(){
@@ -86,7 +93,7 @@ class CheckoutPage extends Component
         $order->save();
         $order->items()->createMany($cart_items);
         CartController::clearCartItems();
-        Mail::to(request()->user())->send(new Orderplaced($order));
+        // Mail::to(request()->user())->send(new Orderplaced($order));
         return redirect($redirect_url);
 
         }

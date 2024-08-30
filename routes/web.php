@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 //     return view('welcome');
 // });
 
- Route::get('/',HomePage::class);
+ Route::get('/',HomePage::class)->name('home');
  Route::get('/categories',CategoriesPage::class);
  Route::get('/products',ProductsPage::class);
  Route::get('/cart',CartPage::class);
@@ -43,6 +43,10 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return redirect()->route('home');
     })->name('dashboard');
 });
+
+// Route::middleware(['auth', 'verified'])->get('/dashboard', function () {
+//     return redirect('/');
+// })->name('dashboard');
