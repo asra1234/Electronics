@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\Route;
  Route::get('/products/{slug}',ProductDetailPage::class);
  Route::get('/checkout',CheckoutPage::class);
  Route::get('/my-orders',MyOrdersPage::class);
- Route::get('/my-orders/{order}',MyOrdersDetailpage::class);
+ Route::get('/my-orders/{order}',MyOrdersDetailpage::class)->name('my-orders.show');
  Route::get('/success',SuccessPage::class)->name('success');
  Route::get('/cancel',CancelPage::class)->name('cancel');
 

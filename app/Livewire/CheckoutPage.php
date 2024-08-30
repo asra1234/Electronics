@@ -3,7 +3,9 @@
 namespace App\Livewire;
 
 use App\Http\Controllers\CartController;
+use App\Mail\Orderplaced;
 use App\Models\Order;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Stripe\Checkout\Session;
@@ -28,6 +30,7 @@ class CheckoutPage extends Component
         }
     }
     public function placeOrder(){
+
         $this->validate([
             'first_name' => 'required',
             'last_name' => 'required',
@@ -83,6 +86,7 @@ class CheckoutPage extends Component
         $order->save();
         $order->items()->createMany($cart_items);
         CartController::clearCartItems();
+        Mail::to(request()->user())->send(new Orderplaced($order));
         return redirect($redirect_url);
 
         }
