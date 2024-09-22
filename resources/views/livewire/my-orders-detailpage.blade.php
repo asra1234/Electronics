@@ -2,12 +2,12 @@
     <h1 class="text-4xl font-bold text-slate-500">Order Details</h1>
 
     <!-- Grid -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-5">
+    <div class="grid gap-4 mt-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
       <!-- Card -->
       <div class="flex flex-col bg-white border shadow-sm rounded-xl">
-        <div class="p-4 md:p-5 flex gap-x-4">
+        <div class="flex p-4 md:p-5 gap-x-4">
           <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg">
-            <svg class="flex-shrink-0 size-5 text-gray-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="flex-shrink-0 text-gray-600 size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -17,11 +17,11 @@
 
           <div class="grow">
             <div class="flex items-center gap-x-2">
-              <p class="text-xs uppercase tracking-wide text-gray-500">
+              <p class="text-xs tracking-wide text-gray-500 uppercase">
                 Customer
               </p>
             </div>
-            <div class="mt-1 flex items-center gap-x-2">
+            <div class="flex items-center mt-1 gap-x-2">
               <div>Jace Grimes</div>
             </div>
           </div>
@@ -31,9 +31,9 @@
 
       <!-- Card -->
       <div class="flex flex-col bg-white border shadow-sm rounded-xl">
-        <div class="p-4 md:p-5 flex gap-x-4">
+        <div class="flex p-4 md:p-5 gap-x-4">
           <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg">
-            <svg class="flex-shrink-0 size-5 text-gray-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="flex-shrink-0 text-gray-600 size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 22h14" />
               <path d="M5 2h14" />
               <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
@@ -43,13 +43,13 @@
 
           <div class="grow">
             <div class="flex items-center gap-x-2">
-              <p class="text-xs uppercase tracking-wide text-gray-500">
+              <p class="text-xs tracking-wide text-gray-500 uppercase">
                 Order Date
               </p>
             </div>
-            <div class="mt-1 flex items-center gap-x-2">
+            <div class="flex items-center mt-1 gap-x-2">
               <h3 class="text-xl font-medium text-gray-800">
-                17-02-2024
+                {{$order_items[0]->created_at->format('d-m-y')}}
               </h3>
             </div>
           </div>
@@ -59,9 +59,9 @@
 
       <!-- Card -->
       <div class="flex flex-col bg-white border shadow-sm rounded-xl">
-        <div class="p-4 md:p-5 flex gap-x-4">
+        <div class="flex p-4 md:p-5 gap-x-4">
           <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg">
-            <svg class="flex-shrink-0 size-5 text-gray-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="flex-shrink-0 text-gray-600 size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
               <path d="m12 12 4 10 1.7-4.3L22 16Z" />
             </svg>
@@ -69,12 +69,12 @@
 
           <div class="grow">
             <div class="flex items-center gap-x-2">
-              <p class="text-xs uppercase tracking-wide text-gray-500">
+              <p class="text-xs tracking-wide text-gray-500 uppercase">
                 Order Status
               </p>
             </div>
-            <div class="mt-1 flex items-center gap-x-2">
-              <span class="bg-yellow-500 py-1 px-3 rounded text-white shadow">Processing</span>
+            <div class="flex items-center mt-1 gap-x-2">
+              <span class="px-3 py-1 text-white bg-yellow-500 rounded shadow">{{$order->status}}</span>
             </div>
           </div>
         </div>
@@ -83,9 +83,9 @@
 
       <!-- Card -->
       <div class="flex flex-col bg-white border shadow-sm rounded-xl">
-        <div class="p-4 md:p-5 flex gap-x-4">
+        <div class="flex p-4 md:p-5 gap-x-4">
           <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg">
-            <svg class="flex-shrink-0 size-5 text-gray-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="flex-shrink-0 text-gray-600 size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z" />
               <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
               <path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2" />
@@ -95,12 +95,12 @@
 
           <div class="grow">
             <div class="flex items-center gap-x-2">
-              <p class="text-xs uppercase tracking-wide text-gray-500">
+              <p class="text-xs tracking-wide text-gray-500 uppercase">
                 Payment Status
               </p>
             </div>
-            <div class="mt-1 flex items-center gap-x-2">
-              <span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span>
+            <div class="flex items-center mt-1 gap-x-2">
+              <span class="px-3 py-1 text-white bg-green-500 rounded shadow">{{$order->payment_status}}</span>
             </div>
           </div>
         </div>
@@ -109,56 +109,48 @@
     </div>
     <!-- End Grid -->
 
-    <div class="flex flex-col md:flex-row gap-4 mt-4">
+    <div class="flex flex-col gap-4 mt-4 md:flex-row">
       <div class="md:w-3/4">
-        <div class="bg-white overflow-x-auto rounded-lg shadow-md p-6 mb-4">
+        <div class="p-6 mb-4 overflow-x-auto bg-white rounded-lg shadow-md">
           <table class="w-full">
             <thead>
               <tr>
-                <th class="text-left font-semibold">Product</th>
-                <th class="text-left font-semibold">Price</th>
-                <th class="text-left font-semibold">Quantity</th>
-                <th class="text-left font-semibold">Total</th>
+                <th class="font-semibold text-left">Product</th>
+                <th class="font-semibold text-left">Price</th>
+                <th class="font-semibold text-left">Quantity</th>
+                <th class="font-semibold text-left">Total</th>
               </tr>
             </thead>
             <tbody>
 
               <!--[if BLOCK]><![endif]-->
-              <tr wire:key="53">
+              @foreach ($order_items as $item)
+
+              <tr wire:key="{{$item->id}}">
                 <td class="py-4">
                   <div class="flex items-center">
-                    <img class="h-16 w-16 mr-4" src="http://localhost:8000/storage/products/01HND3J5XS7ZC5J84BK5YDM6Z2.jpg" alt="Product image">
-                    <span class="font-semibold">Samsung Galaxy Watch6</span>
+                    <img class="w-16 h-16 mr-4" src="{{url('storage',$item['image'])}}" alt="{{$item['name']}}">
+                    <span class="font-semibold">{{$item['name']}}</span>
                   </div>
                 </td>
-                <td class="py-4">₹29,999.00</td>
+                <td class="py-4">{{Number::currency($item['unit_amount'],'LKR')}}</td>
                 <td class="py-4">
-                  <span class="text-center w-8">1</span>
+                  <span class="w-8 text-center">{{$item->quantity}}</span>
                 </td>
-                <td class="py-4">₹29,999.00</td>
+                <td class="py-4">{{Number::currency($item['total_amount'],'LKR')}}</td>
               </tr>
-              <tr wire:key="54">
-                <td class="py-4">
-                  <div class="flex items-center">
-                    <img class="h-16 w-16 mr-4" src="http://localhost:8000/storage/products/01HND30J0P7C6MWQ1XQK7YDQKA.jpg" alt="Product image">
-                    <span class="font-semibold">Samsung Galaxy Book3</span>
-                  </div>
-                </td>
-                <td class="py-4">₹75,000.00</td>
-                <td class="py-4">
-                  <span class="text-center w-8">5</span>
-                </td>
-                <td class="py-4">₹375,000.00</td>
-              </tr>
+
+              @endforeach
+
               <!--[if ENDBLOCK]><![endif]-->
 
             </tbody>
           </table>
         </div>
 
-        <div class="bg-white overflow-x-auto rounded-lg shadow-md p-6 mb-4">
-          <h1 class="font-3xl font-bold text-slate-500 mb-3">Shipping Address</h1>
-          <div class="flex justify-between items-center">
+        {{-- <div class="p-6 mb-4 overflow-x-auto bg-white rounded-lg shadow-md">
+          <h1 class="mb-3 font-bold font-3xl text-slate-500">Shipping Address</h1>
+          <div class="flex items-center justify-between">
             <div>
               <p>42227 Zoila Glens, Oshkosh, Michigan, 55928</p>
             </div>
@@ -167,28 +159,28 @@
               <p>023-509-0009</p>
             </div>
           </div>
-        </div>
+        </div> --}}
 
       </div>
       <div class="md:w-1/4">
-        <div class="bg-white rounded-lg shadow-md p-6">
-          <h2 class="text-lg font-semibold mb-4">Summary</h2>
+        <div class="p-6 bg-white rounded-lg shadow-md">
+          <h2 class="mb-4 text-lg font-semibold">Summary</h2>
           <div class="flex justify-between mb-2">
             <span>Subtotal</span>
-            <span>₹404,999.00</span>
+            <span>{{Number::currency($order->grand_total, 'LKR')}}</span>
           </div>
           <div class="flex justify-between mb-2">
             <span>Taxes</span>
-            <span>₹0.00</span>
+            <span>{{Number::currency(0,'LKR')}}</span>
           </div>
           <div class="flex justify-between mb-2">
             <span>Shipping</span>
-            <span>₹0.00</span>
+            <span>{{Number::currency(0,'LKR')}}</span>
           </div>
           <hr class="my-2">
           <div class="flex justify-between mb-2">
             <span class="font-semibold">Grand Total</span>
-            <span class="font-semibold">₹404,999.00</span>
+            <span class="font-semibold">{{Number::currency($order->grand_total, 'LKR')}}</span>
           </div>
 
         </div>

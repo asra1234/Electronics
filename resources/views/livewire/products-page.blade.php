@@ -93,10 +93,10 @@
                         @foreach ($products as $product)
                             <div class="w-full px-3 mb-6 sm:w-1/2 md:w-1/3" wire:key='{{ $product->id }}'>
                                 <div class="border border-gray-300">
-                                    <div class="relative items-center h-48 bg-gray-200">
+                                    <div class="relative bg-gray-200">
                                         <a href="/products/{{ $product->slug }}" class="">
                                             <img src="{{ url('storage', $product->image[0]) }} "
-                                                alt="{{ $product->name }}" class="object-cover w-auto m-0 h-44 ">
+                                                alt="{{ $product->name }}" class="object-cover w-full h-56 mx-auto ">
                                         </a>
                                     </div>
                                     <div class="p-3 ">

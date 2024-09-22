@@ -5,7 +5,7 @@
     <!-- Grid -->
     <div class="grid gap-4 md:grid-cols-2 md:gap-8 xl:gap-20 md:items-center">
       <div>
-        <h1 class="block text-3xl font-bold text-gray-800 sm:text-4xl lg:text-6xl lg:leading-tight">Start your journey with <span class="text-blue-600">DCodeMania</span></h1>
+        <h1 class="block text-3xl font-bold text-gray-800 sm:text-4xl lg:text-6xl lg:leading-tight">Start your journey with <span class="text-blue-600">A & S Electronics</span></h1>
         <p class="mt-3 text-lg text-gray-800">Purchase wide varities of electronics products like Smartphones, Laptops, Smartwatches, Television and many more.</p>
 
         <!-- Buttons -->
@@ -16,9 +16,9 @@
               <path d="m9 18 6-6-6-6" />
             </svg>
           </a>
-          <a class="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-gray-800 bg-white border border-gray-200 rounded-lg shadow-sm gap-x-2 hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none" href="/contact">
+          {{-- <a class="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-gray-800 bg-white border border-gray-200 rounded-lg shadow-sm gap-x-2 hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none" href="/contact">
             Contact sales team
-          </a>
+          </a> --}}
         </div>
         <!-- End Buttons -->
 
@@ -108,7 +108,7 @@
       <!-- End Col -->
 
       <div class="relative ms-4">
-        <img class="w-full rounded-md" src="https://static.vecteezy.com/system/resources/previews/011/993/278/non_2x/3d-render-online-shopping-bag-using-credit-card-or-cash-for-future-use-credit-card-money-financial-security-on-mobile-3d-application-3d-shop-purchase-basket-retail-store-on-e-commerce-free-png.png" alt="Image Description">
+        <img class="w-full rounded-md" src="https://img.freepik.com/free-vector/new-used-gadget-exchange_335657-2450.jpg?w=996&t=st=1725182095~exp=1725182695~hmac=737b4129f71c0d587f719ed1f049f362ac128b9ff64cd33414675c4e8ec1dc8b" alt="Image Description">
         <div class="absolute inset-0 -z-[1] bg-gradient-to-tr from-gray-200 via-white/0 to-white/0 w-full h-full rounded-md mt-4 -mb-4 me-4 -ms-4 lg:mt-6 lg:-mb-6 lg:me-6 lg:-ms-6"></div>
 
         <!-- SVG-->
@@ -156,9 +156,7 @@
           </div>
         </div>
         <p class="mb-12 text-base text-center text-gray-500">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Delectus magni eius eaque?
-          Pariatur
-          numquam, odio quod nobis ipsum ex cupiditate?
+            Explore top electronics brands and find the latest gadgets, devices, and accessories to elevate your tech experience. From cutting-edge smartphones and laptops to smart home devices and entertainment systems, our curated selection of popular electronics brands ensures you get the best in quality and innovation.
         </p>
       </div>
     </div>
@@ -168,7 +166,7 @@
         @foreach ($brands as $brand)
         <div class="bg-white rounded-lg shadow-md" wire:key="{{$brand->id}}">
             <a href="/products?selected_brand[0]={{ $brand->id }}" class="">
-              <img src="{{url('storage',$brand->image)}}" alt="{{$brand->name}}" class="object-cover w-full h-64 rounded-t-lg">
+              <img src="{{url('storage',$brand->image)}}" alt="{{$brand->name}}" class="object-cover h-64 rounded-t-lg w-72">
             </a>
             <div class="p-5 text-center">
               <a href="" class="text-2xl font-bold tracking-tight text-gray-900">
@@ -201,9 +199,7 @@
           </div>
         </div>
         <p class="mb-12 text-base text-center text-gray-500">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Delectus magni eius eaque?
-          Pariatur
-          numquam, odio quod nobis ipsum ex cupiditate?
+            Explore our categories to find the latest in smartphones, home entertainment, gaming, and smart home devices. Discover your perfect tech match today!
         </p>
       </div>
     </div>
