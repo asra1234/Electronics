@@ -96,11 +96,11 @@
                                     <div class="relative bg-gray-200">
                                         <a href="/products/{{ $product->slug }}" class="">
                                             <img src="{{ url('storage', $product->image[0]) }} "
-                                                alt="{{ $product->name }}" class="object-cover w-full h-56 mx-auto ">
+                                                alt="{{ $product->name }}" class="object-cover w-full h-48 mx-auto">
                                         </a>
                                     </div>
                                     <div class="p-3 ">
-                                        <div class="flex items-center justify-between gap-2 mb-2">
+                                        <div class="flex items-center justify-between gap-2 mb-2 ">
                                             <h3 class="text-xl font-normal">
                                                 {{ $product->name }}
                                             </h3>
@@ -133,8 +133,6 @@
                             </div>
 
                         @endforeach
-
-
 
 
                         <!-- pagination start -->
