@@ -1,0 +1,72 @@
+version: "3.8"
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: cloudretail-app
+        container_name: cloudretail-app
+        restart: unless-stopped
+        volumes:
+            - ./:/var/www/html
+        environment:
+            APP_ENV: "${APP_ENV:-local}"
+            APP_DEBUG: "${APP_DEBUG:-true}"
+            APP_KEY: "${APP_KEY:-}"
+            DB_CONNECTION: mysql
+            DB_HOST: db
+            DB_PORT: 3306
+            DB_DATABASE: "${DB_DATABASE:-laravel}"
+            DB_USERNAME: "${DB_USERNAME:-laravel}"
+            DB_PASSWORD: "${DB_PASSWORD:-secret}"
+            CACHE_DRIVER: redis
+            SESSION_DRIVER: redis
+            QUEUE_CONNECTION: redis
+            REDIS_HOST: redis
+        depends_on:
+            - db
+            - redis
+        networks:
+            - cloudretail-network
+
+    web:
+        image: nginx:stable
+        container_name: cloudretail-web
+        ports:
+            - "8080:80"
+        volumes:
+            - ./:/var/www/html:delegated
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+        depends_on:
+            - app
+        networks:
+            - cloudretail-network
+
+    db:
+        image: mysql:8.0
+        container_name: cloudretail-db
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: "laravel-e-commerce-shop"
+            MYSQL_USER: "laravel"
+            MYSQL_PASSWORD: "secret"
+            MYSQL_ROOT_PASSWORD: "secret"
+        volumes:
+            - dbdata:/var/lib/mysql
+        networks:
+            - cloudretail-network
+
+    redis:
+        image: redis:6-alpine
+        container_name: cloudretail-redis
+        restart: unless-stopped
+        networks:
+            - cloudretail-network
+
+networks:
+    cloudretail-network:
+        driver: bridge
+
+volumes:
+    dbdata:

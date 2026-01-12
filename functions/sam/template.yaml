@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: SAM template for Inventory Lambda and DynamoDB (local + deploy)
+
+Globals:
+  Function:
+    Timeout: 10
+    Runtime: python3.9
+
+Resources:
+  InventoryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-inventory"
+      AttributeDefinitions:
+        - AttributeName: productId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: productId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  InventoryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: InventoryFunction
+      Handler: inventory_service.check_inventory
+      CodeUri: ../../functions/
+      Environment:
+        Variables:
+          DYNAMODB_TABLE: !Ref InventoryTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref InventoryTable
+      Events:
+        ApiGetInventory:
+          Type: Api
+          Properties:
+            Path: /inventory/{productId}
+            Method: get
+
+Outputs:
+  InventoryApi:
+    Description: "API Gateway endpoint for inventory"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/inventory/{productId}"
+  InventoryTableName:
+    Description: Inventory DynamoDB table name
+    Value: !Ref InventoryTable

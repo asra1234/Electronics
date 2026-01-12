@@ -26,16 +26,16 @@ use Illuminate\Support\Facades\Route;
 //     return view('welcome');
 // });
 
- Route::get('/',HomePage::class)->name('home');
- Route::get('/categories',CategoriesPage::class);
- Route::get('/products',ProductsPage::class);
- Route::get('/cart',CartPage::class);
- Route::get('/products/{slug}',ProductDetailPage::class);
- Route::get('/checkout',CheckoutPage::class);
- Route::get('/my-orders',MyOrdersPage::class);
+Route::get('/', HomePage::class)->name('home');
+Route::get('/categories', CategoriesPage::class);
+Route::get('/products', ProductsPage::class);
+Route::get('/cart', CartPage::class);
+Route::get('/products/{slug}', ProductDetailPage::class);
+Route::get('/checkout', CheckoutPage::class);
+Route::get('/my-orders', MyOrdersPage::class);
 //  Route::get('/my-orders/{order_id}',MyOrdersDetailpage::class)->name('my-orders.show');
- Route::get('/success',SuccessPage::class)->name('success');
- Route::get('/cancel',CancelPage::class)->name('cancel');
+Route::get('/success', SuccessPage::class)->name('success');
+Route::get('/cancel', CancelPage::class)->name('cancel');
 
 Route::middleware([
     'auth:sanctum',
@@ -47,6 +47,9 @@ Route::middleware([
     })->name('dashboard');
 });
 
-// Route::middleware(['auth', 'verified'])->get('/dashboard', function () {
-//     return redirect('/');
 // })->name('dashboard');
+
+use App\Http\Controllers\InventoryController;
+// New Route for Global Inventory Check (Distributed System)
+Route::get('/product/{id}/inventory', [InventoryController::class, 'show']);
+

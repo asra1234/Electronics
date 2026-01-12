@@ -1,0 +1,6 @@
+{
+    "httpMethod": "GET",
+    "pathParameters": { "productId": "SKU-12345" },
+    "requestContext": {},
+    "headers": {}
+}
